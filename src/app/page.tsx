@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
+import InteractiveLab from "@/components/interactive/InteractiveLab";
 import { useGSAP } from "@gsap/react";
 import {
   ArrowUpRight,
@@ -18,6 +19,12 @@ import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import SkillsUniverse from "@/components/skills/SkillsUniverse";
 import ProfessionalProfile from "@/components/profile/ProfessionalProfile";
 import ResearchArchive from "@/components/research/ResearchArchive";
+import Credentials from "@/components/credentials/Credentials";
+import DeveloperDashboard from "@/components/dashboard/DeveloperDashboard";
+import ContactSection from "@/components/contact/ContactSection";
+import SiteFooter from "@/components/contact/SiteFooter";
+import SiteNavigation from "@/components/navigation/SiteNavigation";
+import NavigationTools from "@/components/navigation/NavigationTools";
 
 gsap.registerPlugin(useGSAP);
 
@@ -162,6 +169,7 @@ export default function Home() {
   return (
     <div ref={container} className="portfolio">
       <MotionEngine />
+      <NavigationTools />
       {/* Cinematic Loader */}
       <div className="loader" aria-hidden="true">
         <div className="loader-logo">SB.</div>
@@ -185,15 +193,7 @@ export default function Home() {
           SB<span>.</span>
         </a>
 
-        <nav aria-label="Main navigation">
-          <a href="#home">Home</a>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#journey">Journey</a>
-          <a href="#research">Research</a>
-          <a href="#archive">Archive</a>
-        </nav>
+        <SiteNavigation />
 
         <a href="#work" className="nav-cta">
           Explore <ArrowUpRight size={15} />
@@ -358,6 +358,12 @@ export default function Home() {
         <ProfessionalProfile />
         {/* Research Laboratory & Project Archive */}
         <ResearchArchive />
+        {/* Professional Credentials */}
+        <Credentials />
+        {/* Live Developer Command Center */}
+        <DeveloperDashboard />
+        {/* Developer Terminal & Interactive Experiences */}
+        <InteractiveLab />
       </main>
 
       <footer className="footer">

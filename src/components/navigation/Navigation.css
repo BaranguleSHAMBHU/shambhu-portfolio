@@ -1,0 +1,300 @@
+/* =========================================
+   PHASE 11 — RESPONSIVE NAVIGATION
+========================================= */
+
+.portfolio-navigation {
+  position: relative;
+  min-width: 0;
+}
+
+.navbar .portfolio-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+}
+
+.portfolio-desktop-nav > a,
+.portfolio-more > summary {
+  color: #bbb9c7;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.portfolio-desktop-nav > a:hover,
+.portfolio-more > summary:hover {
+  color: #c4b5fd;
+}
+
+/* More dropdown */
+
+.portfolio-more {
+  position: relative;
+}
+
+.portfolio-more summary,
+.portfolio-mobile-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.portfolio-more summary::-webkit-details-marker,
+.portfolio-mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.portfolio-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 25px);
+  z-index: 20;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 230px;
+  padding: 10px;
+
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 12px;
+
+  background: #11111a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.navbar .portfolio-dropdown a {
+  display: block;
+  padding: 11px 13px;
+  border-radius: 6px;
+  color: #c5c2d2;
+  font-size: 12px;
+}
+
+.navbar .portfolio-dropdown a:hover {
+  color: #e6d7ff;
+  background: rgba(139, 92, 246, 0.12);
+}
+
+/* Mobile menu */
+
+.portfolio-mobile-menu {
+  display: none;
+}
+
+.portfolio-mobile-menu > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 8px;
+  background: #13131d;
+  color: #ded6ed;
+
+  font-size: 12px;
+}
+
+.portfolio-menu-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.portfolio-menu-icon i {
+  width: 17px;
+  height: 1px;
+  background: #c4b5fd;
+
+  transition: transform 0.25s;
+}
+
+.portfolio-mobile-menu[open] .portfolio-menu-icon i:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.portfolio-mobile-menu[open] .portfolio-menu-icon i:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+.navbar .portfolio-mobile-nav {
+  position: absolute;
+  top: calc(100% + 20px);
+  right: 0;
+  z-index: 30;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+
+  width: min(340px, 80vw);
+  max-height: 65dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 15px;
+
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 15px;
+
+  background: #11111a;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+.navbar .portfolio-mobile-nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 12px 10px;
+  border-radius: 7px;
+
+  color: #d4d0df;
+  font-size: 13px;
+}
+
+.navbar .portfolio-mobile-nav a:hover {
+  background: rgba(139, 92, 246, 0.12);
+  color: #e6d7ff;
+}
+
+.mobile-nav-index {
+  color: #a78bfa;
+  font: 10px monospace;
+}
+
+.navbar .mobile-recruiter-link {
+  margin-top: 10px;
+  border: 1px solid #393047;
+  color: #c4b5fd;
+}
+
+/* =========================================
+   SCROLL PROGRESS INDICATOR
+========================================= */
+
+.portfolio-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+  z-index: 1100;
+  pointer-events: none;
+
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.portfolio-scroll-progress > div {
+  width: 100%;
+  height: 100%;
+
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+
+  background: linear-gradient(90deg, #6d28d9, #a78bfa, #22d3ee);
+
+  box-shadow: 0 0 12px #8b5cf6;
+}
+
+/* Back to top */
+
+.portfolio-back-to-top {
+  position: fixed;
+  bottom: 88px;
+  right: 26px;
+  z-index: 490;
+
+  display: grid;
+  place-items: center;
+
+  width: 45px;
+  height: 45px;
+
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 10px;
+
+  background: #14131f;
+  color: #c4b5fd;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+
+  animation: portfolio-top-enter 0.3s ease both;
+
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+
+.portfolio-back-to-top:hover {
+  transform: translateY(-4px);
+  border-color: #a78bfa;
+}
+
+@keyframes portfolio-top-enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Focus indicators */
+
+.portfolio-navigation a:focus-visible,
+.portfolio-navigation summary:focus-visible,
+.portfolio-back-to-top:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 4px;
+}
+
+/* Navigation breakpoints */
+
+@media (max-width: 1050px) {
+  .navbar .portfolio-desktop-nav {
+    display: none;
+  }
+
+  .portfolio-mobile-menu {
+    display: block;
+  }
+
+  .navbar .nav-cta {
+    display: none;
+  }
+
+  .navbar {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-back-to-top {
+    right: 15px;
+    bottom: 75px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-back-to-top {
+    animation: none;
+    transition: none;
+  }
+
+  .portfolio-back-to-top:hover {
+    transform: none;
+  }
+
+  .portfolio-menu-icon i {
+    transition: none;
+  }
+}

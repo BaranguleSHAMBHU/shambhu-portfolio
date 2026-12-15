@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AnimatedCounter from "@/components/ui/AnimatedCounter";
 
 const portrait = "/images/profile/shambhu-profile.webp";
 
@@ -190,12 +191,23 @@ export default function ProfessionalProfile() {
 
           <div className="profile-metrics">
             <div>
-              <strong>9.31</strong>
+              <strong>
+                <AnimatedCounter value={9.31} decimals={2} duration={1600} />
+              </strong>
+
               <small>B.E. CGPA / 10</small>
             </div>
 
             <div>
-              <strong>89.07%</strong>
+              <strong>
+                <AnimatedCounter
+                  value={89.07}
+                  decimals={2}
+                  suffix="%"
+                  duration={1800}
+                />
+              </strong>
+
               <small>DIPLOMA SCORE</small>
             </div>
 
