@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import MotionEngine from "@/components/animations/MotionEngine";
 import ProjectShowcase from "@/components/projects/ProjectShowcase";
+import SkillsUniverse from "@/components/skills/SkillsUniverse";
+
 gsap.registerPlugin(useGSAP);
 
 const ParticleUniverse = dynamic(
@@ -185,6 +187,7 @@ export default function Home() {
           <a href="#home">Home</a>
           <a href="#work">Work</a>
           <a href="#about">About</a>
+          <a href="#skills">Skills</a>
         </nav>
 
         <a href="#work" className="nav-cta">
@@ -345,6 +348,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Interactive Technology Universe */}
+        <SkillsUniverse />
       </main>
 
       <footer className="footer">

@@ -839,3 +839,13 @@ html.lenis {
     translate: none;
   }
 }
+@media (max-width: 400px) {
+  .navbar nav {
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .navbar {
+    padding: 12px;
+  }
+}
