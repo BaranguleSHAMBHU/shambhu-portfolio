@@ -857,3 +857,30 @@ html.lenis {
     justify-content: flex-end;
   }
 }
+@media (max-width: 1100px) {
+  .navbar nav {
+    gap: 16px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar nav {
+    gap: 8px 12px;
+    font-size: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .navbar {
+    gap: 15px;
+  }
+
+  .logo {
+    flex-shrink: 0;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+}

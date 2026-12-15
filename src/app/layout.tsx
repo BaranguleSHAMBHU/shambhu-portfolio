@@ -4,6 +4,7 @@ import "./globals.css";
 import "../components/projects/ProjectShowcase.css";
 import "../components/skills/SkillsUniverse.css";
 import "../components/profile/ProfessionalProfile.css";
+import "../components/research/ResearchArchive.css";
 
 export const metadata: Metadata = {
   title: "Shambhu Barangule — Software Engineer",
