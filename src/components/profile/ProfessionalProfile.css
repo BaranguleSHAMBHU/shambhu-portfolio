@@ -1,0 +1,445 @@
+/* Phase 6: Professional identity, journey, awards and leadership */
+.professional-section {
+  padding: 120px 7vw;
+  border-top: 1px solid var(--border);
+  background: radial-gradient(ellipse at 15% 10%, #21123844, transparent 40%);
+}
+.profile-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: 32px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  background: #101018;
+}
+.profile-portrait {
+  position: relative;
+  min-height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #34215e, #0a0a12 70%);
+}
+.profile-portrait img {
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
+  object-fit: cover;
+}
+.profile-monogram {
+  font-size: clamp(70px, 11vw, 140px);
+  font-weight: 800;
+  letter-spacing: -0.09em;
+  color: #e8e1ff;
+}
+.profile-monogram span {
+  color: #a78bfa;
+}
+.profile-coordinate {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  color: #e8e1ff;
+  font: 10px monospace;
+  letter-spacing: 1px;
+  background: #090911cc;
+  padding: 8px;
+  border-radius: 5px;
+}
+.profile-intro {
+  padding: 24px 12px;
+  align-self: center;
+  min-width: 0;
+}
+.profile-kicker {
+  color: #a78bfa;
+  font: 11px/1.6 monospace;
+  letter-spacing: 2px;
+}
+.profile-intro h3 {
+  font-size: clamp(32px, 4.4vw, 62px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  margin: 16px 0;
+}
+.profile-intro > p:not(.profile-kicker),
+.profile-timeline-card > p,
+.profile-award p,
+.profile-leadership p,
+.profile-interests p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.profile-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0;
+}
+.profile-metrics div {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.profile-metrics strong {
+  color: #c4b5fd;
+  font-size: clamp(22px, 3vw, 42px);
+  letter-spacing: -0.05em;
+}
+.profile-metrics small {
+  color: var(--muted);
+  font: 9px/1.5 monospace;
+}
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+.profile-tags span {
+  color: #c4b5fd;
+  border: 1px solid #a78bfa33;
+  border-radius: 30px;
+  font-size: 11px;
+  padding: 7px 12px;
+}
+.profile-subsection {
+  margin-top: 85px;
+}
+.profile-heading {
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+  margin: 12px 0 28px;
+}
+.profile-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.profile-timeline li {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 30px;
+  position: relative;
+}
+.profile-date {
+  color: #a78bfa;
+  font: 11px/1.6 monospace;
+  padding: 28px 0;
+  text-align: right;
+}
+.profile-timeline-card {
+  position: relative;
+  border-left: 1px solid #a78bfa55;
+  padding: 24px 24px 30px;
+}
+.profile-timeline-card::before {
+  content: "";
+  position: absolute;
+  top: 29px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 15px #a78bfa;
+}
+.profile-timeline-card h4,
+.profile-award h4,
+.profile-leadership h4,
+.profile-interests h4 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+.profile-timeline-card .profile-place {
+  color: #c4b5fd;
+  margin-bottom: 10px;
+}
+.profile-awards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.profile-award {
+  min-height: 205px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--award-color) 11%, transparent),
+      transparent 70%
+    ),
+    #101018;
+  transition:
+    transform 0.3s,
+    border-color 0.3s;
+}
+.profile-award:hover {
+  transform: translateY(-5px);
+  border-color: var(--award-color);
+}
+.profile-award-symbol {
+  color: var(--award-color);
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+.profile-award-label {
+  color: var(--award-color);
+  font: 10px/1.5 monospace;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.profile-leadership {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #101018;
+}
+.profile-leadership article {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 23px;
+}
+.profile-leadership article + article {
+  border-top: 1px solid var(--border);
+}
+.profile-index,
+.profile-role-date {
+  color: var(--muted);
+  font: 11px/1.6 monospace;
+}
+.profile-index {
+  color: #a78bfa;
+}
+.profile-interests {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+.profile-interests article {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  background: #101018;
+}
+.profile-interests article > span {
+  display: block;
+  color: #a78bfa;
+  font-size: 30px;
+  font-family: monospace;
+  margin-bottom: 20px;
+}
+@media (max-width: 1024px) {
+  .professional-section {
+    padding: 80px 6vw;
+  }
+  .profile-awards,
+  .profile-interests {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .profile-identity {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+  .profile-portrait {
+    min-height: 250px;
+  }
+  .profile-intro {
+    padding: 12px 4px;
+  }
+  .profile-timeline li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .profile-date {
+    text-align: left;
+    padding: 18px 0 4px 24px;
+  }
+  .profile-timeline-card {
+    margin-left: 6px;
+    padding: 14px 18px 24px;
+  }
+  .profile-timeline-card::before {
+    top: 19px;
+  }
+  .profile-subsection {
+    margin-top: 60px;
+  }
+  .profile-leadership article {
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 10px;
+    padding: 18px;
+  }
+  .profile-role-date {
+    grid-column: 2;
+  }
+}
+@media (max-width: 520px) {
+  .profile-awards,
+  .profile-interests {
+    grid-template-columns: 1fr;
+  }
+  .profile-award {
+    min-height: 0;
+  }
+  .profile-metrics {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-award:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   PROFESSIONAL PORTRAIT
+========================================= */
+
+.profile-portrait {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  min-height: 0;
+  align-self: center;
+  justify-self: center;
+  padding: 8px;
+  isolation: isolate;
+
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 20px;
+
+  background: linear-gradient(145deg, #211832, #0a0a12);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.3),
+    0 0 35px rgba(139, 92, 246, 0.1);
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.profile-portrait img.profile-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+
+  border-radius: 13px;
+  object-fit: contain;
+
+  transition:
+    transform 0.6s ease,
+    filter 0.6s ease;
+}
+
+/* Subtle portrait lighting */
+
+.profile-photo-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    145deg,
+    transparent 45%,
+    rgba(124, 58, 237, 0.12)
+  );
+
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* Photograph caption */
+
+.profile-coordinate {
+  z-index: 2;
+  bottom: 20px;
+  left: 20px;
+
+  background: rgba(7, 7, 11, 0.85);
+  backdrop-filter: blur(12px);
+
+  padding: 10px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+
+  color: #e9e1ff;
+  font: 9px monospace;
+  letter-spacing: 1.5px;
+}
+
+/* Interactive hover effect */
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-portrait:hover {
+    border-color: #a78bfa;
+
+    box-shadow:
+      0 25px 60px rgba(0, 0, 0, 0.4),
+      0 0 45px rgba(139, 92, 246, 0.2);
+  }
+
+  .profile-portrait:hover .profile-photo {
+    transform: scale(1.025);
+  }
+
+  .profile-portrait:hover .profile-photo-glow {
+    opacity: 1;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 800px) {
+  .profile-portrait {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-portrait {
+    max-width: 240px;
+  }
+
+  .profile-coordinate {
+    bottom: 15px;
+    left: 15px;
+    font-size: 8px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-portrait,
+  .profile-photo,
+  .profile-photo-glow {
+    transition: none;
+  }
+
+  .profile-portrait:hover .profile-photo {
+    transform: none;
+  }
+}

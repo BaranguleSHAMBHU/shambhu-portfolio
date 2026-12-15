@@ -16,6 +16,7 @@ import {
 import MotionEngine from "@/components/animations/MotionEngine";
 import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import SkillsUniverse from "@/components/skills/SkillsUniverse";
+import ProfessionalProfile from "@/components/profile/ProfessionalProfile";
 
 gsap.registerPlugin(useGSAP);
 
@@ -188,6 +189,7 @@ export default function Home() {
           <a href="#work">Work</a>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
+          <a href="#journey">Journey</a>
         </nav>
 
         <a href="#work" className="nav-cta">
@@ -350,7 +352,7 @@ export default function Home() {
         </section>
 
         {/* Interactive Technology Universe */}
-        <SkillsUniverse />
+        <ProfessionalProfile />
       </main>
 
       <footer className="footer">

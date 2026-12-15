@@ -849,3 +849,11 @@ html.lenis {
     padding: 12px;
   }
 }
+@media (max-width: 480px) {
+  .navbar nav {
+    gap: 9px;
+    font-size: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}

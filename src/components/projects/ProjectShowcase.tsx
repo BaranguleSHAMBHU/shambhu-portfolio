@@ -18,7 +18,7 @@ type Project = {
   color: string;
   action: string;
   stages: Stage[];
-  url?: string;
+  url: string;
 };
 
 const projects: Project[] = [
@@ -35,6 +35,7 @@ const projects: Project[] = [
     tech: ["PostgreSQL", "Node.js", "React", "Docker"],
     color: "#a78bfa",
     action: "Execute next operation",
+    url: "https://github.com/BaranguleSHAMBHU/DBVerse",
     stages: [
       {
         name: "Delete record",
@@ -59,6 +60,7 @@ const projects: Project[] = [
     tech: ["Java", "Spring Boot", "PostgreSQL", "Kafka", "Redis", "Docker"],
     color: "#38bdf8",
     action: "Process next stage",
+    url: "https://github.com/BaranguleSHAMBHU/CloudCart",
     stages: [
       {
         name: "REST API",
@@ -95,7 +97,7 @@ const projects: Project[] = [
     tech: ["React", "Node.js", "Express", "MongoDB", "JWT"],
     color: "#fb7185",
     action: "Continue donor journey",
-    url: "https://donorly-connect.vercel.app/",
+    url: "https://github.com/BaranguleSHAMBHU/Donorly",
     stages: [
       {
         name: "Organization",
@@ -128,7 +130,7 @@ const projects: Project[] = [
     tech: ["Python", "FastAPI", "DenseNet169", "React Native"],
     color: "#2dd4bf",
     action: "Run next inference stage",
-    url: "https://retinal-ai.vercel.app/",
+    url: "https://github.com/BaranguleSHAMBHU/Retinal-AI",
     stages: [
       {
         name: "Image input",
@@ -241,7 +243,7 @@ export default function ProjectShowcase() {
               target="_blank"
               rel="noreferrer"
             >
-              Visit project ↗
+              View source code ↗
             </a>
           )}
         </div>
