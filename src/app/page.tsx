@@ -14,6 +14,7 @@ import {
   Cpu,
 } from "lucide-react";
 import MotionEngine from "@/components/animations/MotionEngine";
+import ProjectShowcase from "@/components/projects/ProjectShowcase";
 gsap.registerPlugin(useGSAP);
 
 const ParticleUniverse = dynamic(
@@ -307,6 +308,8 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Interactive Engineering Lab */}
+        <ProjectShowcase />
         {/* About */}
         <section id="about" className="about-section">
           <div className="section-kicker">

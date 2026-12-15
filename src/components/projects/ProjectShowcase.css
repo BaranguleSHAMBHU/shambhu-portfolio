@@ -1,0 +1,474 @@
+/* =========================================
+   PHASE 4 — INTERACTIVE ENGINEERING LAB
+========================================= */
+
+.showcase-section {
+  padding: 120px 7vw;
+  border-top: 1px solid var(--border);
+  background: radial-gradient(
+    ellipse at 90% 50%,
+    color-mix(in srgb, var(--project-accent) 6%, transparent),
+    transparent 55%
+  );
+  transition: background 0.5s ease;
+}
+
+/* Project selection */
+
+.lab-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 40px 0 25px;
+}
+
+.lab-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #101018;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lab-tab span {
+  font: 11px monospace;
+  opacity: 0.6;
+}
+
+.lab-tab:hover,
+.lab-tab.active {
+  color: var(--project-accent);
+  border-color: var(--project-accent);
+}
+
+.lab-tab.active {
+  background: color-mix(in srgb, var(--project-accent) 9%, #101018);
+}
+
+/* Main laboratory layout */
+
+.lab-container {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+  gap: 40px;
+  padding: 40px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: rgba(15, 15, 23, 0.8);
+  animation: lab-enter 0.5s ease both;
+}
+
+@keyframes lab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Case study content */
+
+.lab-category {
+  color: var(--project-accent);
+  font: 10px monospace;
+  letter-spacing: 2px;
+}
+
+.lab-information h3 {
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1;
+  letter-spacing: -3px;
+  font-weight: 800;
+  margin: 20px 0;
+}
+
+.lab-information h4 {
+  font-size: 19px;
+  font-weight: 500;
+  color: #dedee7;
+  margin-bottom: 18px;
+}
+
+.lab-information p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.lab-info-block {
+  margin-top: 28px;
+}
+
+.lab-info-block > span {
+  display: block;
+  color: var(--project-accent);
+  font: 10px monospace;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.lab-external {
+  display: inline-flex;
+  margin-top: 25px;
+  color: var(--project-accent);
+  font-size: 14px;
+}
+
+.lab-external:hover {
+  text-decoration: underline;
+}
+
+/* Simulation window */
+
+.lab-demo {
+  min-width: 0;
+  align-self: center;
+}
+
+.lab-window {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+  background: #08080e;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+.lab-window-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  background: #161620;
+  border-bottom: 1px solid var(--border);
+  color: #8d8d9c;
+  font: 10px monospace;
+}
+
+.lab-window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.lab-window-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.lab-window-dots span:nth-child(1) {
+  background: #fb7185;
+}
+
+.lab-window-dots span:nth-child(2) {
+  background: #facc15;
+}
+
+.lab-window-dots span:nth-child(3) {
+  background: #4ade80;
+}
+
+.lab-live {
+  color: var(--project-accent);
+  letter-spacing: 1px;
+}
+
+.lab-window-body {
+  padding: 22px;
+}
+
+.lab-caption {
+  font: 10px monospace;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* Database simulation */
+
+.lab-table-wrapper {
+  overflow-x: auto;
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 12px monospace;
+}
+
+.lab-table th,
+.lab-table td {
+  text-align: left;
+  padding: 16px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.lab-table th {
+  color: var(--project-accent);
+  font-size: 10px;
+  font-weight: normal;
+}
+
+.lab-table td {
+  color: #d3d3df;
+}
+
+.restored-row {
+  animation: row-restored 1.2s ease both;
+}
+
+@keyframes row-restored {
+  from {
+    background: rgba(74, 222, 128, 0.35);
+  }
+  to {
+    background: rgba(74, 222, 128, 0.05);
+  }
+}
+
+/* Terminal */
+
+.lab-terminal {
+  min-height: 115px;
+  padding: 16px;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #050508;
+  font: 11px/1.8 monospace;
+  color: #c4b5fd;
+  overflow-wrap: anywhere;
+}
+
+.terminal-muted {
+  color: #8b8b98;
+}
+
+.terminal-error {
+  color: #fb7185;
+}
+
+.terminal-success {
+  color: #4ade80;
+}
+
+/* Architecture pipeline */
+
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pipeline-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #101018;
+  transition:
+    border-color 0.35s,
+    background 0.35s;
+}
+
+.pipeline-node.complete {
+  border-color: var(--project-accent);
+  background: color-mix(in srgb, var(--project-accent) 8%, #101018);
+}
+
+.pipeline-indicator {
+  flex: 0 0 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--muted);
+  font: 11px monospace;
+}
+
+.complete .pipeline-indicator {
+  border-color: var(--project-accent);
+  color: var(--project-accent);
+  box-shadow: 0 0 15px
+    color-mix(in srgb, var(--project-accent) 20%, transparent);
+}
+
+.pipeline-node strong {
+  font-size: 13px;
+  color: #e3e3ed;
+}
+
+.pipeline-node p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 3px;
+}
+
+.pipeline-state {
+  margin-left: auto;
+  font: 9px monospace;
+  color: var(--muted);
+}
+
+.complete .pipeline-state {
+  color: var(--project-accent);
+}
+
+/* Execution progress */
+
+.lab-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  font: 9px monospace;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.lab-progress {
+  height: 4px;
+  margin: 10px 0 20px;
+  background: #22222c;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lab-progress > div {
+  height: 100%;
+  background: var(--project-accent);
+  transition: width 0.4s ease;
+}
+
+/* Simulation controls */
+
+.lab-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.lab-run-button,
+.lab-reset-button {
+  padding: 13px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.25s ease;
+}
+
+.lab-run-button {
+  flex: 1;
+  background: var(--project-accent);
+  color: #08080e;
+  font-weight: 700;
+}
+
+.lab-run-button:hover:not(:disabled) {
+  box-shadow: 0 0 25px
+    color-mix(in srgb, var(--project-accent) 35%, transparent);
+  transform: translateY(-2px);
+}
+
+.lab-run-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.lab-reset-button {
+  background: transparent;
+  color: #bbbbc7;
+  border: 1px solid var(--border);
+}
+
+.lab-reset-button:hover {
+  border-color: var(--project-accent);
+}
+
+.lab-tab:focus-visible,
+.lab-controls button:focus-visible {
+  outline: 2px solid var(--project-accent);
+  outline-offset: 4px;
+}
+
+.lab-status {
+  color: var(--muted);
+  font: 10px/1.7 monospace;
+  margin-top: 15px;
+}
+
+.lab-disclaimer {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* Responsive design */
+
+@media (max-width: 1024px) {
+  .lab-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 30px;
+  }
+
+  .showcase-section {
+    padding: 80px 6vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .lab-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-container {
+    padding: 18px;
+  }
+
+  .lab-window-body {
+    padding: 14px;
+  }
+
+  .lab-tab {
+    font-size: 13px;
+    padding: 16px 8px;
+  }
+
+  .lab-window-header {
+    font-size: 9px;
+  }
+
+  .pipeline-state {
+    display: none;
+  }
+
+  .pipeline-node {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-container,
+  .restored-row {
+    animation: none;
+  }
+}

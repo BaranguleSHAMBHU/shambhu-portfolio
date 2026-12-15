@@ -63,6 +63,21 @@ and performance.
 - Personal introduction
 - Engineering journey
 
+### Interactive Engineering Laboratory
+
+- Interactive engineering case studies
+- Database deletion and recovery simulation
+- Event-driven order processing visualization
+- Blood donation workflow simulation
+- AI inference pipeline visualization
+- Project-specific visual themes
+- Execution progress indicators
+- Interactive simulation controls
+- Responsive and accessible project interfaces
+
+All demonstrations use illustrative local data and
+do not connect to live project backends.
+
 ## Technology Stack
 
 | Technology        | Purpose                    |
