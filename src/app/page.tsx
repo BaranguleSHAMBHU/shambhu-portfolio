@@ -1,69 +1,357 @@
-import Image from "next/image";
+"use client";
+
+import { useRef, useState, useEffect } from "react";
+import dynamic from "next/dynamic";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  GitBranch,
+  Code2,
+  Database,
+  Cloud,
+  Cpu,
+} from "lucide-react";
+import MotionEngine from "@/components/animations/MotionEngine";
+gsap.registerPlugin(useGSAP);
+
+const ParticleUniverse = dynamic(
+  () => import("@/components/three/ParticleUniverse"),
+  {
+    ssr: false,
+    loading: () => <div className="universe-fallback" />,
+  },
+);
+
+const projects = [
+  {
+    number: "01",
+    title: "DBVerse",
+    category: "DATABASE ENGINEERING",
+    description:
+      "Git-inspired version control and collaboration for relational databases.",
+    tech: ["PostgreSQL", "Node.js", "Docker"],
+    icon: Database,
+  },
+  {
+    number: "02",
+    title: "CloudCart",
+    category: "BACKEND ENGINEERING",
+    description:
+      "An event-driven e-commerce platform built around scalable backend services.",
+    tech: ["Spring Boot", "Kafka", "Redis"],
+    icon: Cloud,
+  },
+  {
+    number: "03",
+    title: "Donorly",
+    category: "FULL-STACK DEVELOPMENT",
+    description:
+      "A digital platform connecting blood donors and organizations.",
+    tech: ["React", "Node.js", "MongoDB"],
+    icon: Code2,
+  },
+  {
+    number: "04",
+    title: "Retinal AI",
+    category: "ARTIFICIAL INTELLIGENCE",
+    description: "An AI-powered retinal image analysis application.",
+    tech: ["Python", "FastAPI", "DenseNet"],
+    icon: Cpu,
+  },
+];
 
 export default function Home() {
+  const container = useRef<HTMLDivElement>(null);
+  const counter = useRef<HTMLSpanElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(true);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const update = () => setReducedMotion(media.matches);
+
+    update();
+    media.addEventListener("change", update);
+
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const progress = { value: 0 };
+        const timeline = gsap.timeline();
+
+        timeline.to(progress, {
+          value: 100,
+          duration: 1.2,
+          ease: "power2.inOut",
+          onUpdate: () => {
+            if (counter.current) {
+              counter.current.textContent = String(
+                Math.floor(progress.value),
+              ).padStart(2, "0");
+            }
+          },
+        });
+
+        timeline.to(
+          ".loader-progress",
+          {
+            width: "100%",
+            duration: 1.2,
+            ease: "power2.inOut",
+          },
+          0,
+        );
+
+        timeline.to(".loader", {
+          yPercent: -100,
+          duration: 0.75,
+          ease: "power4.inOut",
+        });
+
+        timeline.from(
+          ".hero-reveal",
+          {
+            y: 45,
+            opacity: 0,
+            duration: 0.9,
+            stagger: 0.13,
+            ease: "power3.out",
+          },
+          "-=0.35",
+        );
+
+        timeline.from(
+          ".universe",
+          {
+            opacity: 0,
+            scale: 0.85,
+            duration: 1.5,
+            ease: "power2.out",
+          },
+          "-=0.8",
+        );
+
+        timeline.from(
+          ".navbar",
+          {
+            y: -30,
+            opacity: 0,
+            duration: 0.6,
+          },
+          "-=1.3",
+        );
+      });
+
+      return () => media.revert();
+    },
+    { scope: container },
+  );
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div ref={container} className="portfolio">
+      <MotionEngine />
+      {/* Cinematic Loader */}
+      <div className="loader" aria-hidden="true">
+        <div className="loader-logo">SB.</div>
+
+        <div className="loader-bottom">
+          <span>INITIALIZING EXPERIENCE</span>
+
+          <div className="loader-number">
+            <span ref={counter}>00</span>%
+          </div>
+
+          <div className="loader-track">
+            <div className="loader-progress" />
+          </div>
+        </div>
+      </div>
+
+      {/* Navigation */}
+      <header className="navbar">
+        <a href="#home" className="logo">
+          SB<span>.</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <a href="#work" className="nav-cta">
+          Explore <ArrowUpRight size={15} />
+        </a>
+      </header>
+
+      <main>
+        {/* Hero */}
+        <section id="home" className="hero">
+          <div className="hero-grid" />
+          <div className="hero-glow" />
+
+          <div className="universe" aria-hidden="true">
+            {reducedMotion ? (
+              <div className="universe-fallback" />
+            ) : (
+              <ParticleUniverse />
+            )}
+
+            <div className="universe-label">FIG 01 — DIGITAL UNIVERSE</div>
+          </div>
+
+          <div className="hero-content">
+            <div className="availability hero-reveal">
+              <span className="status-dot" />
+              AVAILABLE FOR OPPORTUNITIES
+            </div>
+
+            <p className="eyebrow hero-reveal">HELLO WORLD, I&apos;M</p>
+
+            <h1 className="hero-name hero-reveal">
+              Shambhu
+              <br />
+              <span>Barangule.</span>
+            </h1>
+
+            <h2 className="hero-role hero-reveal">
+              Software Engineer
+              <span> / </span>
+              Problem Solver
+            </h2>
+
+            <p className="hero-description hero-reveal">
+              I build software that goes beyond the interface — exploring
+              scalable systems, cloud infrastructure, database engineering and
+              meaningful digital experiences.
+            </p>
+
+            <div className="hero-actions hero-reveal">
+              <a href="#work" className="primary-button">
+                Explore my work
+                <ArrowUpRight size={19} />
+              </a>
+
+              <a href="#about" className="secondary-button">
+                About me
+              </a>
+            </div>
+          </div>
+
+          <div className="hero-footer">
+            <span>BASED IN INDIA · OPEN TO THE WORLD</span>
+
+            <a href="#work" className="scroll-link">
+              SCROLL TO EXPLORE
+              <ArrowDown size={16} />
+            </a>
+
+            <span>EST. 2027 — ENGINEERING</span>
+          </div>
+        </section>
+
+        {/* Featured Projects */}
+        <section id="work" className="work-section">
+          <div className="section-kicker">
+            <span>01</span> / SELECTED WORK
+          </div>
+
+          <h2 className="section-title">
+            Ideas into
+            <br />
+            <span>engineering.</span>
+          </h2>
+
+          <p className="section-description">
+            A collection of systems, experiments and applications I&apos;ve
+            built.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+          <div className="project-viewport">
+            <div className="project-grid">
+              {projects.map((project) => {
+                const Icon = project.icon;
+
+                return (
+                  <article key={project.title} className="project-card">
+                    <div className="project-top">
+                      <div className="project-icon">
+                        <Icon size={28} />
+                      </div>
+
+                      <span>{project.number} / 04</span>
+                    </div>
+
+                    <p className="project-category">{project.category}</p>
+
+                    <h3>{project.title}</h3>
+
+                    <p className="project-description">{project.description}</p>
+
+                    <div className="tech-tags">
+                      {project.tech.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="about-section">
+          <div className="section-kicker">
+            <span>02</span> / BEHIND THE CODE
+          </div>
+
+          <h2 className="section-title">
+            More than
+            <br />
+            <span>just code.</span>
+          </h2>
+
+          <p className="section-description">
+            Computer Engineering student, backend enthusiast and curious
+            builder. Passionate about understanding how software works beneath
+            the surface.
+          </p>
+
+          <div className="stats-grid">
+            <div>
+              <strong>9.31</strong>
+              <span>ENGINEERING CGPA</span>
+            </div>
+
+            <div>
+              <strong>89.07%</strong>
+              <span>DIPLOMA SCORE</span>
+            </div>
+
+            <div>
+              <strong>2027</strong>
+              <span>GRADUATION BATCH</span>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <footer className="footer">
+        <span>© 2026 Shambhu Barangule</span>
+
+        <span className="footer-credit">
+          <GitBranch size={16} />
+          DESIGNED & ENGINEERED FROM SCRATCH
+        </span>
+      </footer>
     </div>
   );
 }
