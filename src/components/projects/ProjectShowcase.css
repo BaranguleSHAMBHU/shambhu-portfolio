@@ -472,3 +472,34 @@
     animation: none;
   }
 }
+/* Consistent project tab typography */
+
+.project-tab-number {
+  display: inline-block;
+
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  font-family: monospace;
+  font-variant-numeric: tabular-nums;
+
+  min-width: 24px;
+  line-height: 1.4;
+  letter-spacing: 0 !important;
+
+  color: #a78bfa !important;
+  opacity: 1 !important;
+}
+
+.project-tab-name {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+  letter-spacing: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .project-tab-number,
+  .project-tab-name {
+    font-size: 12px !important;
+  }
+}

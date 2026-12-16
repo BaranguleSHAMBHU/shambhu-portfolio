@@ -203,8 +203,8 @@ export default function ProjectShowcase() {
             className={selected === index ? "lab-tab active" : "lab-tab"}
             onClick={() => selectProject(index)}
           >
-            <span>0{index + 1}</span>
-            {item.name}
+            <span className="project-tab-number">0{index + 1}</span>
+            <span className="project-tab-name">{item.name}</span>
           </button>
         ))}
       </div>

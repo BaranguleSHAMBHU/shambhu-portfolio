@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowUpRight, Download, Mail } from "lucide-react";
 import { profile, socialLinks } from "@/lib/profile-data";
 
 import "./Recruiter.css";
+import VisitorCounter from "@/components/analytics/VisitorCounter";
 
 export const metadata: Metadata = {
   title: "Recruiter Profile | Shambhu Barangule",
@@ -339,7 +340,7 @@ export default function RecruiterPage() {
             ))}
           </div>
         </section>
-
+        <VisitorCounter />
         <footer className="recruiter-footer">
           <span>© 2026 Shambhu Barangule</span>
 

@@ -354,6 +354,8 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Interactive 3D Skills Universe */}
+        <SkillsUniverse />
         {/* Interactive Technology Universe */}
         <ProfessionalProfile />
         {/* Research Laboratory & Project Archive */}
@@ -364,16 +366,10 @@ export default function Home() {
         <DeveloperDashboard />
         {/* Developer Terminal & Interactive Experiences */}
         <InteractiveLab />
+        <ContactSection />
       </main>
 
-      <footer className="footer">
-        <span>© 2026 Shambhu Barangule</span>
-
-        <span className="footer-credit">
-          <GitBranch size={16} />
-          DESIGNED & ENGINEERED FROM SCRATCH
-        </span>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

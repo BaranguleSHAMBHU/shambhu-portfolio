@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 
 const mainLinks = [
@@ -24,6 +24,45 @@ const additionalLinks = [
 export default function SiteNavigation() {
   const desktopMenuRef = useRef<HTMLDetailsElement>(null);
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function handleOutsideClick(event: PointerEvent) {
+      const target = event.target;
+
+      if (!(target instanceof Node)) return;
+
+      const menus = [desktopMenuRef.current, mobileMenuRef.current];
+
+      menus.forEach((menu) => {
+        if (menu?.open && !menu.contains(target)) {
+          menu.open = false;
+        }
+      });
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+
+      const menus = [desktopMenuRef.current, mobileMenuRef.current];
+
+      menus.forEach((menu) => {
+        if (menu?.open) {
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+        }
+      });
+    }
+
+    document.addEventListener("pointerdown", handleOutsideClick, true);
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick, true);
+
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   function closeMenus() {
     if (desktopMenuRef.current) {

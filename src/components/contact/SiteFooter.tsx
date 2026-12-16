@@ -1,8 +1,8 @@
 import Link from "next/link";
-
 import { GitBranch, ArrowUpRight } from "lucide-react";
 
 import { profile, socialLinks } from "@/lib/profile-data";
+import VisitorCounter from "@/components/analytics/VisitorCounter";
 
 export default function SiteFooter() {
   return (
@@ -38,7 +38,9 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      {/* Persistent visitor counter goes here in Phase 12. */}
+      {/* Persistent website visitor counter */}
+
+      <VisitorCounter />
 
       <div className="portfolio-footer-bottom">
         <span>© 2026 Shambhu Barangule</span>

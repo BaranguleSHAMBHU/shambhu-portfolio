@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 
 import Link from "next/link";
 
@@ -144,7 +146,19 @@ export default function ContactSection() {
             }
           >
             <div className="contact-social-top">
-              <div className="contact-social-symbol">{social.symbol}</div>
+              <div className="contact-social-symbol" aria-hidden="true">
+                {social.name === "GitHub" && (
+                  <FaGithub size={28} color="#f0f0f0" />
+                )}
+
+                {social.name === "LinkedIn" && (
+                  <FaLinkedin size={28} color="#0A66C2" />
+                )}
+
+                {social.name === "LeetCode" && (
+                  <SiLeetcode size={28} color="#FFA116" />
+                )}
+              </div>
 
               <ArrowUpRight size={19} />
             </div>

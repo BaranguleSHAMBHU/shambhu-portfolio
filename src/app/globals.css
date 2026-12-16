@@ -884,3 +884,43 @@ html.lenis {
     display: none;
   }
 }
+/* =========================================
+   UNIVERSAL ANIMATED COUNTER TYPOGRAPHY
+========================================= */
+
+span.animated-counter,
+span.animated-counter span.animated-counter-value {
+  font: inherit !important;
+  color: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: inherit !important;
+  text-transform: inherit !important;
+
+  display: inline;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-number {
+  font-size: clamp(38px, 3.5vw, 58px) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -2px !important;
+  color: #eee8ff !important;
+}
+
+.metric-number--donut {
+  font-size: clamp(38px, 4vw, 64px) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -2px !important;
+  color: #f5f3ff !important;
+}
+section[id] {
+  scroll-margin-top: 125px;
+}
+
+@media (max-width: 768px) {
+  section[id] {
+    scroll-margin-top: 100px;
+  }
+}

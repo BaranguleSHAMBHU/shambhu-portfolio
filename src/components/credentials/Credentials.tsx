@@ -394,41 +394,33 @@ export default function Credentials() {
       <div className="credentials-statistics">
         <div className="credential-stat">
           <Award size={24} />
-
-          <strong>
+          <strong className="metric-number">
             <AnimatedCounter value={allCredentials.length} duration={1500} />
           </strong>
-
           <span>CREDENTIAL ENTRIES</span>
         </div>
 
         <div className="credential-stat">
           <GraduationCap size={24} />
-
-          <strong>
+          <strong className="metric-number">
             <AnimatedCounter value={internships.length} duration={1500} />
           </strong>
-
           <span>VIRTUAL INTERNSHIPS</span>
         </div>
 
         <div className="credential-stat">
           <Cloud size={24} />
-
-          <strong>
+          <strong className="metric-number">
             <AnimatedCounter value={awsBadges.length} duration={1500} />
           </strong>
-
           <span>AWS EDUCATE BADGES</span>
         </div>
 
         <div className="credential-stat">
           <BookOpen size={24} />
-
-          <strong>
+          <strong className="metric-number">
             <AnimatedCounter value={courses.length} duration={1500} />
           </strong>
-
           <span>ADDITIONAL COURSES</span>
         </div>
       </div>

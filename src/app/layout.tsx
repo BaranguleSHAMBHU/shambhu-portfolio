@@ -10,6 +10,7 @@ import "../components/dashboard/DeveloperDashboard.css";
 import "../components/interactive/InteractiveLab.css";
 import "../components/contact/ContactSection.css";
 import "../components/navigation/Navigation.css";
+import "../components/analytics/VisitorCounter.css";
 
 export const metadata: Metadata = {
   title: "Shambhu Barangule — Software Engineer",
@@ -41,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

@@ -116,14 +116,16 @@ export default function AnimatedCounter({
   return (
     <span
       ref={elementRef}
-      className={className}
+      className={`animated-counter ${className}`}
       style={{
         fontVariantNumeric: "tabular-nums",
       }}
     >
       <span className="sr-only">{format(value)}</span>
 
-      <span aria-hidden="true">{format(displayValue ?? value)}</span>
+      <span className="animated-counter-value" aria-hidden="true">
+        {format(displayValue ?? value)}
+      </span>
     </span>
   );
 }

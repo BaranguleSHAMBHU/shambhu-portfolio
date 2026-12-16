@@ -495,7 +495,7 @@ export default function DeveloperDashboard() {
               </svg>
 
               <div className="dev-ring-content">
-                <strong>
+                <strong className="metric-number--donut">
                   <AnimatedCounter
                     value={leetcode.totalSolved}
                     duration={1800}
