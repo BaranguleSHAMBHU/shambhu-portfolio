@@ -30,11 +30,13 @@ function getVisitorId(): string | null {
     const stored = localStorage.getItem(STORAGE_KEY);
 
     if (stored) {
-      const previous = JSON.parse(stored) as StoredVisit;
-
-      if (previous.date === today && typeof previous.id === "string") {
-        return previous.id;
-      }
+      try {
+        const previous = JSON.parse(stored) as StoredVisit | null;
+        if (previous?.date === today && typeof previous.id === "string" &&
+          /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(previous.id)) {
+          return previous.id;
+        }
+      } catch { /* Replace invalid stored data. */ }
     }
 
     const id = crypto.randomUUID();
@@ -116,9 +118,12 @@ export default function VisitorCounter() {
       }
     }
 
-    void registerVisit();
-
-    return () => controller.abort();
+    // Let the initial page paint before performing analytics I/O.
+    const timer = window.setTimeout(() => void registerVisit(), 350);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, []);
 
   return (

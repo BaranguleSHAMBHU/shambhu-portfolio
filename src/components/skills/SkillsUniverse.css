@@ -403,3 +403,7 @@
     transform: none;
   }
 }
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .skills-mobile-core { min-height: 487px; }
+}

@@ -39,7 +39,6 @@ export const socialLinks = [
     username: "BaranguleSHAMBHU",
     description: "Explore my engineering projects",
     url: profile.github,
-    symbol: "GH",
     color: "#c4b5fd",
   },
   {
@@ -47,7 +46,6 @@ export const socialLinks = [
     username: "shambhu7171",
     description: "Connect professionally",
     url: profile.linkedin,
-    symbol: "in",
     color: "#60a5fa",
   },
   {
@@ -55,7 +53,6 @@ export const socialLinks = [
     username: "Shambhu7171",
     description: "Explore my problem-solving journey",
     url: profile.leetcode,
-    symbol: "LC",
     color: "#fbbf24",
   },
 ];

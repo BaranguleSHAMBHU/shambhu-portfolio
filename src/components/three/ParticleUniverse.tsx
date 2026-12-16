@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 function Universe() {
@@ -9,12 +9,13 @@ function Universe() {
   const particles = useRef<THREE.Points>(null);
 
   const { positions, colors } = useMemo(() => {
-    const count = 4000;
+    const count = 2600;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
 
     const colorA = new THREE.Color("#7c3aed");
     const colorB = new THREE.Color("#22d3ee");
+    const color = new THREE.Color();
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
     for (let i = 0; i < count; i++) {
@@ -27,7 +28,7 @@ function Universe() {
       positions[i * 3 + 1] = y * r;
       positions[i * 3 + 2] = Math.sin(theta) * radius * r;
 
-      const color = colorA.clone().lerp(colorB, (Math.sin(i * 0.17) + 1) / 2);
+      color.copy(colorA).lerp(colorB, (Math.sin(i * 0.17) + 1) / 2);
 
       colors[i * 3] = color.r;
       colors[i * 3 + 1] = color.g;
@@ -37,8 +38,10 @@ function Universe() {
     return { positions, colors };
   }, []);
 
+  const elapsed = useRef(0);
   useFrame((state, delta) => {
-    const time = state.clock.elapsedTime;
+    elapsed.current += Math.min(delta, 0.05);
+    const time = elapsed.current;
 
     if (particles.current) {
       particles.current.rotation.y = time * 0.12;
@@ -85,17 +88,17 @@ function Universe() {
       </points>
 
       <mesh rotation={[Math.PI / 2.5, 0.3, 0]}>
-        <torusGeometry args={[1.65, 0.006, 8, 160]} />
+        <torusGeometry args={[1.65, 0.006, 6, 96]} />
         <meshBasicMaterial color="#8b5cf6" transparent opacity={0.6} />
       </mesh>
 
       <mesh rotation={[Math.PI / 3, 0.8, 0.5]}>
-        <torusGeometry args={[1.82, 0.005, 8, 160]} />
+        <torusGeometry args={[1.82, 0.005, 6, 96]} />
         <meshBasicMaterial color="#22d3ee" transparent opacity={0.35} />
       </mesh>
 
       <mesh rotation={[0.4, 0.6, 1.2]}>
-        <torusGeometry args={[1.96, 0.004, 8, 160]} />
+        <torusGeometry args={[1.96, 0.004, 6, 96]} />
         <meshBasicMaterial color="#a78bfa" transparent opacity={0.25} />
       </mesh>
 
@@ -112,14 +115,26 @@ function Universe() {
   );
 }
 
-export default function ParticleUniverse() {
+function CanvasHealth({ onReady, onFailure }: { onReady: () => void; onFailure: () => void }) {
+  const canvas = useThree((state) => state.gl.domElement);
+  useEffect(() => {
+    onReady();
+    canvas.addEventListener("webglcontextlost", onFailure);
+    return () => canvas.removeEventListener("webglcontextlost", onFailure);
+  }, [canvas, onReady, onFailure]);
+  return null;
+}
+
+export default function ParticleUniverse({ active, onReady, onFailure }: { active: boolean; onReady: () => void; onFailure: () => void }) {
   return (
     <Canvas
       camera={{ position: [0, 0, 5.8], fov: 45 }}
       dpr={[1, 1.5]}
-      gl={{ alpha: true, antialias: true }}
+      frameloop={active ? "always" : "never"}
+      gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       fallback={<div className="universe-fallback" />}
     >
+      <CanvasHealth onReady={onReady} onFailure={onFailure} />
       <Universe />
     </Canvas>
   );

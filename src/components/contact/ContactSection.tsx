@@ -217,7 +217,7 @@ export default function ContactSection() {
           </p>
 
           <div className="contact-resource-actions">
-            <Link href="/recruiter">
+            <Link prefetch={false} href="/recruiter">
               Enter recruiter view
               <ArrowUpRight size={16} />
             </Link>

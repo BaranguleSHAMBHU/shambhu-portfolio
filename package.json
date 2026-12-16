@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/visits.test.mjs tests/project.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -33,5 +35,8 @@
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

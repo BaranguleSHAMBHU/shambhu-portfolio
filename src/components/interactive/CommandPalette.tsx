@@ -48,7 +48,7 @@ export function jumpToSection(id: string) {
 
   if (!target) return false;
 
-  window.history.pushState(null, "", `#${id}`);
+  if (window.location.hash !== `#${id}`) window.history.pushState(null, "", `#${id}`);
 
   target.scrollIntoView({
     behavior: "auto",

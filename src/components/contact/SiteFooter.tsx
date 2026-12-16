@@ -31,7 +31,7 @@ export default function SiteFooter() {
             </a>
           ))}
 
-          <Link href="/recruiter">
+          <Link prefetch={false} href="/recruiter">
             Recruiter view
             <ArrowUpRight size={13} />
           </Link>

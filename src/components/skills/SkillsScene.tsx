@@ -12,6 +12,7 @@ type SceneProps = {
   selected: string;
   onSelect: (name: string) => void;
   autoRotate: boolean;
+  active: boolean;
 };
 
 function Constellation({ skills, selected, onSelect }: SceneProps) {
@@ -74,7 +75,7 @@ function Constellation({ skills, selected, onSelect }: SceneProps) {
           key={index}
           rotation={[Math.PI / 2 + index * 0.65, index * 0.55, index * 0.4]}
         >
-          <torusGeometry args={[2.65 + index * 0.1, 0.006, 8, 128]} />
+          <torusGeometry args={[2.65 + index * 0.1, 0.006, 6, 96]} />
 
           <meshBasicMaterial
             color={index === 1 ? "#22d3ee" : "#a78bfa"}
@@ -173,7 +174,7 @@ export default function SkillsScene(props: SceneProps) {
         fov: 45,
       }}
       dpr={[1, 1.5]}
-      frameloop={props.autoRotate ? "always" : "demand"}
+      frameloop={!props.active ? "never" : props.autoRotate ? "always" : "demand"}
       gl={{
         alpha: true,
         antialias: true,
@@ -189,6 +190,7 @@ export default function SkillsScene(props: SceneProps) {
       <OrbitControls
         enablePan={false}
         enableZoom={false}
+        enabled={props.active}
         enableDamping
         dampingFactor={0.08}
         rotateSpeed={0.7}

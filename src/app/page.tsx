@@ -1,20 +1,18 @@
-"use client";
-
-import { useRef, useState, useEffect } from "react";
-import dynamic from "next/dynamic";
-import gsap from "gsap";
+import type { Metadata } from "next";
+import { getSiteUrl, personSchema } from "@/lib/site";
+import Link from "next/link";
+import { profile } from "@/lib/profile-data";
 import InteractiveLab from "@/components/interactive/InteractiveLab";
-import { useGSAP } from "@gsap/react";
 import {
   ArrowUpRight,
   ArrowDown,
-  GitBranch,
   Code2,
   Database,
   Cloud,
   Cpu,
 } from "lucide-react";
-import MotionEngine from "@/components/animations/MotionEngine";
+import DesktopExperience from "@/components/animations/DesktopExperience";
+import HeroUniverse from "@/components/three/HeroUniverse";
 import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import SkillsUniverse from "@/components/skills/SkillsUniverse";
 import ProfessionalProfile from "@/components/profile/ProfessionalProfile";
@@ -26,20 +24,15 @@ import SiteFooter from "@/components/contact/SiteFooter";
 import SiteNavigation from "@/components/navigation/SiteNavigation";
 import NavigationTools from "@/components/navigation/NavigationTools";
 
-gsap.registerPlugin(useGSAP);
-
-const ParticleUniverse = dynamic(
-  () => import("@/components/three/ParticleUniverse"),
-  {
-    ssr: false,
-    loading: () => <div className="universe-fallback" />,
-  },
-);
+export const metadata: Metadata = {
+  ...(getSiteUrl() ? { alternates: { canonical: "/" } } : {}),
+};
 
 const projects = [
   {
     number: "01",
     title: "DBVerse",
+    repo: "DBVerse",
     category: "DATABASE ENGINEERING",
     description:
       "Git-inspired version control and collaboration for relational databases.",
@@ -49,6 +42,7 @@ const projects = [
   {
     number: "02",
     title: "CloudCart",
+    repo: "CloudCart",
     category: "BACKEND ENGINEERING",
     description:
       "An event-driven e-commerce platform built around scalable backend services.",
@@ -58,6 +52,7 @@ const projects = [
   {
     number: "03",
     title: "Donorly",
+    repo: "Donorly",
     category: "FULL-STACK DEVELOPMENT",
     description:
       "A digital platform connecting blood donors and organizations.",
@@ -67,6 +62,7 @@ const projects = [
   {
     number: "04",
     title: "Retinal AI",
+    repo: "Retinal-AI",
     category: "ARTIFICIAL INTELLIGENCE",
     description: "An AI-powered retinal image analysis application.",
     tech: ["Python", "FastAPI", "DenseNet"],
@@ -75,118 +71,12 @@ const projects = [
 ];
 
 export default function Home() {
-  const container = useRef<HTMLDivElement>(null);
-  const counter = useRef<HTMLSpanElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(true);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const update = () => setReducedMotion(media.matches);
-
-    update();
-    media.addEventListener("change", update);
-
-    return () => media.removeEventListener("change", update);
-  }, []);
-
-  useGSAP(
-    () => {
-      const media = gsap.matchMedia();
-
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        const progress = { value: 0 };
-        const timeline = gsap.timeline();
-
-        timeline.to(progress, {
-          value: 100,
-          duration: 1.2,
-          ease: "power2.inOut",
-          onUpdate: () => {
-            if (counter.current) {
-              counter.current.textContent = String(
-                Math.floor(progress.value),
-              ).padStart(2, "0");
-            }
-          },
-        });
-
-        timeline.to(
-          ".loader-progress",
-          {
-            width: "100%",
-            duration: 1.2,
-            ease: "power2.inOut",
-          },
-          0,
-        );
-
-        timeline.to(".loader", {
-          yPercent: -100,
-          duration: 0.75,
-          ease: "power4.inOut",
-        });
-
-        timeline.from(
-          ".hero-reveal",
-          {
-            y: 45,
-            opacity: 0,
-            duration: 0.9,
-            stagger: 0.13,
-            ease: "power3.out",
-          },
-          "-=0.35",
-        );
-
-        timeline.from(
-          ".universe",
-          {
-            opacity: 0,
-            scale: 0.85,
-            duration: 1.5,
-            ease: "power2.out",
-          },
-          "-=0.8",
-        );
-
-        timeline.from(
-          ".navbar",
-          {
-            y: -30,
-            opacity: 0,
-            duration: 0.6,
-          },
-          "-=1.3",
-        );
-      });
-
-      return () => media.revert();
-    },
-    { scope: container },
-  );
-
   return (
-    <div ref={container} className="portfolio">
-      <MotionEngine />
+    <div className="portfolio">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema()).replace(/</g, "\\u003c") }} />
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <DesktopExperience />
       <NavigationTools />
-      {/* Cinematic Loader */}
-      <div className="loader" aria-hidden="true">
-        <div className="loader-logo">SB.</div>
-
-        <div className="loader-bottom">
-          <span>INITIALIZING EXPERIENCE</span>
-
-          <div className="loader-number">
-            <span ref={counter}>00</span>%
-          </div>
-
-          <div className="loader-track">
-            <div className="loader-progress" />
-          </div>
-        </div>
-      </div>
-
       {/* Navigation */}
       <header className="navbar">
         <a href="#home" className="logo">
@@ -200,18 +90,14 @@ export default function Home() {
         </a>
       </header>
 
-      <main>
+      <main id="main-content">
         {/* Hero */}
         <section id="home" className="hero">
           <div className="hero-grid" />
           <div className="hero-glow" />
 
           <div className="universe" aria-hidden="true">
-            {reducedMotion ? (
-              <div className="universe-fallback" />
-            ) : (
-              <ParticleUniverse />
-            )}
+            <HeroUniverse />
 
             <div className="universe-label">FIG 01 — DIGITAL UNIVERSE</div>
           </div>
@@ -251,6 +137,10 @@ export default function Home() {
               <a href="#about" className="secondary-button">
                 About me
               </a>
+            </div>
+            <div className="hero-quick-links">
+              <Link href="/recruiter" prefetch={false}>Recruiter view <ArrowUpRight size={14} /></Link>
+              <a href={profile.resume} target="_blank" rel="noopener noreferrer">View resume <ArrowUpRight size={14} /></a>
             </div>
           </div>
 
@@ -309,6 +199,9 @@ export default function Home() {
                         <span key={tech}>{tech}</span>
                       ))}
                     </div>
+                    <a className="featured-source" href={`${profile.github}/${project.repo}`} target="_blank" rel="noopener noreferrer">
+                      Source code <ArrowUpRight size={14} />
+                    </a>
                   </article>
                 );
               })}
@@ -356,7 +249,6 @@ export default function Home() {
 
         {/* Interactive 3D Skills Universe */}
         <SkillsUniverse />
-        {/* Interactive Technology Universe */}
         <ProfessionalProfile />
         {/* Research Laboratory & Project Archive */}
         <ResearchArchive />

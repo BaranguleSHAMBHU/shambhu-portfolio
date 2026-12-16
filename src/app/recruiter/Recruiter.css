@@ -366,3 +366,5 @@
     break-inside: avoid;
   }
 }
+
+@media print { .recruiter-page .visitor-counter { display: none; } }

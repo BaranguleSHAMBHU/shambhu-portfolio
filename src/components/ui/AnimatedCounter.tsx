@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 type AnimatedCounterProps = {
   value: number | null | undefined;
@@ -12,120 +12,62 @@ type AnimatedCounterProps = {
 };
 
 export default function AnimatedCounter({
-  value,
-  duration = 1400,
-  decimals = 0,
-  prefix = "",
-  suffix = "",
-  className = "",
+  value, duration = 1400, decimals = 0, prefix = "", suffix = "", className = "",
 }: AnimatedCounterProps) {
   const elementRef = useRef<HTMLSpanElement>(null);
-
-  const [displayValue, setDisplayValue] = useState<number | null>(null);
+  const visibleRef = useRef<HTMLSpanElement>(null);
+  const formatter = useMemo(() => new Intl.NumberFormat("en-IN", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }), [decimals]);
+  const valid = typeof value === "number" && Number.isFinite(value);
+  const formatted = valid ? prefix + formatter.format(value) + suffix : "—";
 
   useEffect(() => {
     const element = elementRef.current;
-
-    if (!element || typeof value !== "number" || !Number.isFinite(value)) {
+    const output = visibleRef.current;
+    if (!element || !output || typeof value !== "number" || !Number.isFinite(value)) return;
+    const target = value;
+    output.textContent = formatted;
+    const format = (number: number) => prefix + formatter.format(number) + suffix;
+    // Keep actual values visible immediately, and skip decorative animations on mobile.
+    if (duration <= 0 || !window.matchMedia("(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+      output.textContent = format(target);
       return;
     }
-
-    const target = value;
-    let animationFrame = 0;
-    let started = false;
+    let frame = 0;
     let observer: IntersectionObserver | undefined;
-
     function animate() {
-      if (started) return;
-
-      started = true;
-
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-
-      if (reduceMotion || duration <= 0) {
-        animationFrame = requestAnimationFrame(() => {
-          setDisplayValue(target);
-        });
-
-        return;
+      const start = performance.now();
+      const length = Math.min(duration, 850);
+      function update(now: number) {
+        const progress = Math.min(1, (now - start) / length);
+        if (output) output.textContent = format(target * (1 - Math.pow(1 - progress, 3)));
+        if (progress < 1) frame = requestAnimationFrame(update);
       }
-
-      let startTime: number | null = null;
-
-      function update(timestamp: number) {
-        if (startTime === null) {
-          startTime = timestamp;
-        }
-
-        const progress = Math.min((timestamp - startTime) / duration, 1);
-
-        // Ease-out cubic.
-        const eased = 1 - Math.pow(1 - progress, 3);
-
-        setDisplayValue(target * eased);
-
-        if (progress < 1) {
-          animationFrame = requestAnimationFrame(update);
-        } else {
-          setDisplayValue(target);
-        }
-      }
-
-      animationFrame = requestAnimationFrame(update);
+      frame = requestAnimationFrame(update);
     }
-
     if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            animate();
-            observer?.disconnect();
-          }
-        },
-        { threshold: 0.2 },
-      );
-
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer?.disconnect();
+          animate();
+        }
+      }, { threshold: 0.2 });
       observer.observe(element);
     } else {
-      animate();
+      output.textContent = format(target);
     }
-
     return () => {
       observer?.disconnect();
-      cancelAnimationFrame(animationFrame);
+      cancelAnimationFrame(frame);
     };
-  }, [value, duration]);
-
-  if (typeof value !== "number" || !Number.isFinite(value)) {
-    return <span className={className}>—</span>;
-  }
-
-  function format(number: number) {
-    return (
-      prefix +
-      number.toLocaleString("en-IN", {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-      }) +
-      suffix
-    );
-  }
+  }, [value, duration, formatter, prefix, suffix, formatted]);
 
   return (
-    <span
-      ref={elementRef}
-      className={`animated-counter ${className}`}
-      style={{
-        fontVariantNumeric: "tabular-nums",
-      }}
-    >
-      <span className="sr-only">{format(value)}</span>
-
-      <span className="animated-counter-value" aria-hidden="true">
-        {format(displayValue ?? value)}
-      </span>
+    <span ref={elementRef} className={`animated-counter ${className}`}>
+      <span className="sr-only">{formatted}</span>
+      <span ref={visibleRef} className="animated-counter-value" aria-hidden="true">{formatted}</span>
     </span>
   );
 }

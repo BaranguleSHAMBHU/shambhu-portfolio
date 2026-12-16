@@ -3,7 +3,6 @@
   padding: 120px 7vw;
   border-top: 1px solid var(--border);
   background: radial-gradient(ellipse at 10% 32%, rgba(124, 58, 237, .065), transparent 52%);
-  scroll-margin-top: 12px;
 }
 .ra-research-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; }
 .ra-panel, .ra-project {

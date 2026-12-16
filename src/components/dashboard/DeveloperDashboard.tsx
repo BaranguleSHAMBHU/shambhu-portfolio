@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import type { DeveloperResponse } from "@/lib/developer-types";
+import { useSceneVisibility } from "@/hooks/useSceneVisibility";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 
 const GITHUB_URL = "https://github.com/BaranguleSHAMBHU";
@@ -61,6 +62,8 @@ function activityLevel(count: number) {
 }
 
 export default function DeveloperDashboard() {
+  const [sectionElement, setSectionElement] = useState<HTMLElement | null>(null);
+  const { near } = useSceneVisibility(sectionElement, "650px");
   const [data, setData] = useState<DeveloperResponse | null>(null);
 
   const [loading, setLoading] = useState(true);
@@ -76,6 +79,7 @@ export default function DeveloperDashboard() {
   ===================================== */
 
   useEffect(() => {
+    if (!near && requestId === 0) return;
     const controller = new AbortController();
 
     async function loadDashboard() {
@@ -108,7 +112,7 @@ export default function DeveloperDashboard() {
     void loadDashboard();
 
     return () => controller.abort();
-  }, [requestId]);
+  }, [requestId, near]);
 
   function refresh() {
     setLoading(true);
@@ -177,6 +181,7 @@ export default function DeveloperDashboard() {
 
   return (
     <section
+      ref={setSectionElement}
       id="dashboard"
       className="developer-section"
       aria-labelledby="dashboard-heading"
@@ -220,7 +225,7 @@ export default function DeveloperDashboard() {
             <span className="dev-status-dot" />
 
             {loading
-              ? "SYNCING"
+              ? near || requestId > 0 ? "SYNCING" : "READY TO SYNC"
               : error
                 ? "CONNECTION ERROR"
                 : availableSources === 4
@@ -234,10 +239,10 @@ export default function DeveloperDashboard() {
             type="button"
             className="dev-refresh"
             onClick={refresh}
-            disabled={loading}
+            disabled={loading && (near || requestId > 0)}
             aria-label="Reload developer data"
           >
-            <RefreshCw size={16} className={loading ? "dev-spinning" : ""} />
+            <RefreshCw size={16} className={loading && (near || requestId > 0) ? "dev-spinning" : ""} />
             Reload
           </button>
         </div>

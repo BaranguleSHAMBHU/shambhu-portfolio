@@ -130,15 +130,6 @@ const courses: Credential[] = [
     color: "#facc15",
     icon: Code2,
   },
-  {
-    id: "cybersecurity-intro",
-    title: "Introduction to Cybersecurity",
-    issuer: "",
-    type: "Course",
-    domain: "Cybersecurity",
-    color: "#2dd4bf",
-    icon: Shield,
-  },
 ];
 
 /* =========================================
@@ -271,6 +262,7 @@ function CredentialCard({
         } as CSSProperties
       }
       onPointerMove={(event) => {
+        if (event.pointerType !== "mouse") return;
         const rect = event.currentTarget.getBoundingClientRect();
 
         event.currentTarget.style.setProperty(

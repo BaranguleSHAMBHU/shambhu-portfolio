@@ -26,7 +26,7 @@ export default function SiteNavigation() {
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
-    function handleOutsideClick(event: PointerEvent) {
+    function handleOutsideClick(event: PointerEvent | FocusEvent) {
       const target = event.target;
 
       if (!(target instanceof Node)) return;
@@ -56,11 +56,13 @@ export default function SiteNavigation() {
     document.addEventListener("pointerdown", handleOutsideClick, true);
 
     document.addEventListener("keydown", handleEscape);
+    document.addEventListener("focusin", handleOutsideClick);
 
     return () => {
       document.removeEventListener("pointerdown", handleOutsideClick, true);
 
       document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("focusin", handleOutsideClick);
     };
   }, []);
 
@@ -75,14 +77,7 @@ export default function SiteNavigation() {
   }
 
   return (
-    <div
-      className="portfolio-navigation"
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          closeMenus();
-        }
-      }}
-    >
+    <div className="portfolio-navigation">
       {/* Desktop navigation */}
 
       <nav className="portfolio-desktop-nav" aria-label="Main navigation">
@@ -102,7 +97,7 @@ export default function SiteNavigation() {
               </a>
             ))}
 
-            <Link href="/recruiter" onClick={closeMenus}>
+            <Link prefetch={false} href="/recruiter" onClick={closeMenus}>
               Recruiter view ↗
             </Link>
           </div>
@@ -137,6 +132,7 @@ export default function SiteNavigation() {
           ))}
 
           <Link
+            prefetch={false}
             href="/recruiter"
             onClick={closeMenus}
             className="mobile-recruiter-link"

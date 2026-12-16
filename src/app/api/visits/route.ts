@@ -99,10 +99,33 @@ export async function POST(request: Request) {
       return json({ error: "JSON request required" }, 415);
     }
 
+    const length = Number(request.headers.get("content-length") ?? 0);
+    if (length > 1024) return json({ error: "Request too large" }, 413);
+
     let body: unknown;
 
     try {
-      body = await request.json();
+      const reader = request.body?.getReader();
+      if (!reader) return json({ error: "Invalid JSON" }, 400);
+      const decoder = new TextDecoder();
+      let raw = "";
+      let bytes = 0;
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          bytes += value.byteLength;
+          if (bytes > 1024) {
+            await reader.cancel();
+            return json({ error: "Request too large" }, 413);
+          }
+          raw += decoder.decode(value, { stream: true });
+        }
+        raw += decoder.decode();
+      } finally {
+        reader.releaseLock();
+      }
+      body = JSON.parse(raw);
     } catch {
       return json({ error: "Invalid JSON" }, 400);
     }
@@ -117,7 +140,7 @@ export async function POST(request: Request) {
       return json({ error: "Invalid visitor identifier" }, 400);
     }
 
-    const visitorId = body.visitorId;
+    const visitorId = body.visitorId.toLowerCase();
 
     const today = new Date().toISOString().slice(0, 10);
 

@@ -5,6 +5,7 @@ import { useState, useMemo, useSyncExternalStore, Component } from "react";
 import type { CSSProperties, ReactNode } from "react";
 
 import dynamic from "next/dynamic";
+import { useSceneVisibility } from "@/hooks/useSceneVisibility";
 import { skills, categories } from "./skills-data";
 
 type Category = (typeof categories)[number];
@@ -72,6 +73,8 @@ export default function SkillsUniverse() {
   const [selected, setSelected] = useState("Java");
 
   const [autoRotate, setAutoRotate] = useState(false);
+  const [sceneElement, setSceneElement] = useState<HTMLDivElement | null>(null);
+  const { near, visible } = useSceneVisibility(sceneElement, "350px");
 
   const show3D = useSyncExternalStore(
     subscribe,
@@ -148,7 +151,7 @@ export default function SkillsUniverse() {
       <div className="skills-layout">
         {/* 3D visualization */}
 
-        <div className="skills-visual">
+        <div className="skills-visual" ref={setSceneElement}>
           <div className="skills-visual-header">
             <span>FIG 02 — TECHNOLOGY NETWORK</span>
 
@@ -158,14 +161,15 @@ export default function SkillsUniverse() {
           {show3D ? (
             <>
               <div className="skills-canvas">
-                <SceneBoundary>
+                {near ? <SceneBoundary>
                   <SkillsScene
                     skills={visibleSkills}
                     selected={selected}
                     onSelect={setSelected}
-                    autoRotate={autoRotate}
+                    autoRotate={autoRotate && visible}
+                    active={visible}
                   />
-                </SceneBoundary>
+                </SceneBoundary> : <div className="skills-scene-fallback">Technology universe loads when you approach.</div>}
               </div>
 
               <div className="skills-visual-footer">
@@ -174,6 +178,7 @@ export default function SkillsUniverse() {
                 <button
                   type="button"
                   aria-pressed={autoRotate}
+                  disabled={!near}
                   onClick={() => setAutoRotate((value) => !value)}
                 >
                   {autoRotate ? "Pause rotation" : "Auto rotate"}

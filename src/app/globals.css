@@ -3,7 +3,7 @@
 :root {
   --background: #07070b;
   --foreground: #f5f5f7;
-  --muted: #92929f;
+  --muted: #b4b4c3;
   --accent: #a78bfa;
   --border: rgba(255, 255, 255, 0.09);
 }
@@ -37,55 +37,6 @@ a {
 
 .portfolio {
   overflow: clip;
-}
-
-/* Cinematic Loader */
-
-.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #08080d;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 7vh 7vw;
-  pointer-events: none;
-}
-
-.loader-logo {
-  font-size: 42px;
-  font-weight: 900;
-  letter-spacing: -4px;
-  color: var(--accent);
-}
-
-.loader-bottom {
-  font-family: monospace;
-  font-size: 12px;
-  letter-spacing: 3px;
-  color: var(--muted);
-}
-
-.loader-number {
-  font-size: clamp(80px, 15vw, 200px);
-  line-height: 1;
-  letter-spacing: -8px;
-  color: white;
-  margin: 20px 0;
-}
-
-.loader-track {
-  width: 100%;
-  height: 2px;
-  background: #22222b;
-}
-
-.loader-progress {
-  height: 100%;
-  width: 0;
-  background: #a78bfa;
-  box-shadow: 0 0 20px #8b5cf6;
 }
 
 /* Navigation */
@@ -227,7 +178,7 @@ a {
 
 .hero-name span,
 .section-title span {
-  background: linear-gradient(110deg, #ffffff, #a78bfa, #6d28d9);
+  background: linear-gradient(110deg, #ffffff, #a78bfa, #925df4);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -313,7 +264,7 @@ a {
   position: absolute;
   bottom: 12%;
   right: 12%;
-  color: #707080;
+  color: #a0a0b2;
   font: 10px monospace;
   letter-spacing: 3px;
   pointer-events: none;
@@ -330,7 +281,7 @@ a {
   gap: 20px;
   font: 10px monospace;
   letter-spacing: 1.5px;
-  color: #737380;
+  color: #a0a0b2;
 }
 
 .scroll-link {
@@ -604,11 +555,7 @@ a:focus-visible {
     scroll-behavior: auto;
   }
 
-  .loader {
-    display: none;
-  }
-
-  *,
+*,
   *::before,
   *::after {
     animation: none !important;
@@ -619,58 +566,6 @@ a:focus-visible {
 /* =========================================
    PHASE 3 — CINEMATIC MOTION SYSTEM
 ========================================= */
-
-/* Lenis smooth scrolling */
-
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-html.lenis {
-  scroll-behavior: auto !important;
-}
-
-/* Interactive cursor */
-
-.motion-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  z-index: 9000;
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform;
-}
-
-.motion-cursor-ring {
-  position: absolute;
-  width: 36px;
-  height: 36px;
-  top: -18px;
-  left: -18px;
-  border-radius: 50%;
-  border: 1px solid rgba(167, 139, 250, 0.65);
-
-  background: rgba(139, 92, 246, 0.04);
-
-  box-shadow:
-    0 0 25px rgba(139, 92, 246, 0.25),
-    inset 0 0 15px rgba(139, 92, 246, 0.08);
-
-  transition:
-    transform 0.35s ease,
-    background 0.35s ease,
-    border-color 0.35s ease;
-}
-
-.motion-cursor.cursor-active .motion-cursor-ring {
-  transform: scale(1.8);
-  background: rgba(139, 92, 246, 0.09);
-  border-color: rgba(196, 181, 253, 0.9);
-}
 
 /* Magnetic buttons */
 
@@ -754,55 +649,6 @@ html.lenis {
   }
 }
 
-/* =========================================
-   PINNED HORIZONTAL PROJECT GALLERY
-========================================= */
-
-.project-viewport {
-  width: 100%;
-  min-width: 0;
-}
-
-@media (min-width: 1200px) and (min-height: 800px) {
-  .cinematic-work {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 110px 7vw 45px;
-  }
-
-  .cinematic-work .section-kicker {
-    margin-bottom: 18px;
-  }
-
-  .cinematic-work .section-title {
-    font-size: clamp(58px, 5.5vw, 85px);
-  }
-
-  .cinematic-work .section-description {
-    margin: 16px 0 28px;
-  }
-
-  .cinematic-work .project-viewport {
-    overflow: clip;
-    padding: 12px 0 24px;
-  }
-
-  .cinematic-work .project-grid {
-    display: flex;
-    width: max-content;
-    gap: 25px;
-    padding-right: 10px;
-  }
-
-  .cinematic-work .project-card {
-    flex: 0 0 clamp(360px, 34vw, 500px);
-    width: clamp(360px, 34vw, 500px);
-    min-height: 320px;
-  }
-}
-
 /* Premium scrollbar */
 
 ::-webkit-scrollbar {
@@ -825,11 +671,7 @@ html.lenis {
 /* Accessible and mobile fallbacks */
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .motion-cursor {
-    display: none;
-  }
-
-  .project-card:hover {
+.project-card:hover {
     transform: none;
   }
 
@@ -915,12 +757,41 @@ span.animated-counter span.animated-counter-value {
   letter-spacing: -2px !important;
   color: #f5f3ff !important;
 }
-section[id] {
-  scroll-margin-top: 125px;
-}
 
-@media (max-width: 768px) {
-  section[id] {
-    scroll-margin-top: 100px;
-  }
+
+/* Production polish: one native scroll offset, no global cursor overlay. */
+button, summary, select { cursor: pointer; }
+button:disabled, select:disabled { cursor: not-allowed; }
+input, textarea { cursor: text; }
+:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 4px; }
+.skip-link { position: fixed; z-index: 2000; top: 8px; left: 8px; padding: 12px 16px; background: #e9e1ff; color: #101018; border-radius: 8px; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+.hero-quick-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 24px; color: #c4b5fd; font-size: 13px; }
+.hero-quick-links a, .featured-source { display: inline-flex; align-items: center; gap: 7px; }
+.featured-source { margin-top: 24px; color: #c4b5fd; font-size: 13px; }
+.hero-quick-links a:hover, .featured-source:hover { text-decoration: underline; }
+.universe-fallback { background: url("/images/universe-static.svg") center / contain no-repeat; }
+.universe-visual { position: relative; width: 100%; height: 100%; }
+.universe-visual > .universe-fallback, .universe-live { position: absolute; inset: 0; }
+.universe-live { opacity: 0; transition: opacity .35s ease; }
+.universe-live.ready { opacity: 1; }
+.universe-visual.has-live .universe-fallback { visibility: hidden; }
+.section-entered { animation: section-arrival .45s ease-out; }
+@keyframes section-arrival { from { transform: translateY(12px); } to { transform: none; } }
+@media (max-width: 1050px) {
+  html { scroll-padding-top: 90px; }
+  .navbar { background: #101018; backdrop-filter: none; }
+  .hero { padding-top: 110px; }
+  .universe { height: clamp(180px, 55vw, 300px); }
+  .hero-footer { bottom: 18px; }
+}
+@media (max-width: 400px) {
+  .hero-name { font-size: clamp(40px, 11.5vw, 50px); }
+  .section-title { font-size: clamp(38px, 10vw, 50px); }
+  .hero-actions { gap: 10px; }
+  .primary-button, .secondary-button { padding: 13px 15px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (hover: none), (pointer: coarse) {
+  .project-card:hover, .contact-social-card:hover, .contact-primary-button:hover, .contact-secondary-button:hover { transform: none; }
 }

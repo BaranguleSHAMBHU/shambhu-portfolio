@@ -22,6 +22,11 @@ const initialEntries: TerminalEntry[] = [
 const navigation: Record<string, string> = {
   home: "home",
   work: "work",
+  about: "about",
+  "case-studies": "case-studies",
+  achievements: "achievements",
+  leadership: "leadership",
+  interactive: "interactive",
   skills: "skills",
   journey: "journey",
   research: "research",
@@ -249,7 +254,7 @@ export default function InteractiveLab() {
       default: {
         if (command.startsWith("cd ")) {
           const destination = command.slice(3).trim();
-          const section = navigation[destination];
+          const section = Object.hasOwn(navigation, destination) ? navigation[destination] : undefined;
 
           output =
             section && jumpToSection(section)

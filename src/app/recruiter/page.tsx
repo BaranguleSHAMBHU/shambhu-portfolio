@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSiteUrl } from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -11,6 +12,7 @@ import VisitorCounter from "@/components/analytics/VisitorCounter";
 
 export const metadata: Metadata = {
   title: "Recruiter Profile | Shambhu Barangule",
+  ...(getSiteUrl() ? { alternates: { canonical: "/recruiter" } } : {}),
   description:
     "Professional software engineering profile, technical skills, projects, research and experience.",
 };
