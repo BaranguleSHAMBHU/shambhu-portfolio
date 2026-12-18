@@ -243,7 +243,7 @@ export default function RecruiterPage() {
             </article>
           ))}
 
-          <Link href="/#archive" className="recruiter-text-link">
+          <Link href="/classic#archive" className="recruiter-text-link">
             Explore the complete project archive
             <ArrowUpRight size={15} />
           </Link>
@@ -313,7 +313,7 @@ export default function RecruiterPage() {
             <li>AWS Cloud Practitioner CLF-C02 preparation course</li>
           </ul>
 
-          <Link href="/#credentials" className="recruiter-text-link">
+          <Link href="/classic#credentials" className="recruiter-text-link">
             View all credentials
             <ArrowUpRight size={15} />
           </Link>

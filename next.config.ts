@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  async rewrites() {
+    return { beforeFiles: [{source: "/", destination: "/portfolio/index.html"}], afterFiles: [], fallback: [] };
+  },
   images: { qualities: [75, 85] },
   poweredByHeader: false,
   async headers() {

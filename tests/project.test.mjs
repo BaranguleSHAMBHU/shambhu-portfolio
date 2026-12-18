@@ -27,9 +27,18 @@ test("public resume, portrait, social preview, and static hero are present", () 
 });
 
 test("no blocking loader or custom cursor is mounted; credentials are ignored", () => {
-  const page = read("src/app/page.tsx"), engine = read("src/components/animations/MotionEngine.tsx");
+  const page = read("src/app/classic/page.tsx"), engine = read("src/components/animations/MotionEngine.tsx");
   assert.doesNotMatch(page, /className="loader"/);
   assert.doesNotMatch(engine, /motion-cursor|cursorRef/);
   assert.match(read(".gitignore"), /\.env\.\*/);
   assert.match(read(".env.example"), /^UPSTASH_REDIS_REST_TOKEN=$/m);
+});
+
+test("redesigned homepage ships every linked asset and navigation destination", () => {
+  const html = read("public/portfolio/index.html");
+  for (const [, target] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (target.startsWith("#")) assert.ok(html.includes('id="' + target.slice(1) + '"'), target);
+    if (target.startsWith("/portfolio/")) assert.ok(fs.statSync(path.join(root, "public", target)).size > 0, target);
+  }
+  for (const route of ["classic", "recruiter"]) assert.ok(read("src/app/" + route + "/page.tsx"));
 });
