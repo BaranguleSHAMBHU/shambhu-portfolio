@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shambhu Barangule | Backend Engineer</title>
+    <meta
+      name="description"
+      content="Explore Shambhu Barangule’s Java and cloud projects, database engineering work and EEG research in Pune, India."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./data.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body id="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home" aria-label="Shambhu Barangule home"
+          >SB<span>.</span></a
+        >
+        <nav id="nav">
+          <a href="#home" class="current">Home</a><a href="#work">Projects</a
+          ><a href="#experience">Experience</a><a href="#research">Research</a
+          ><a href="#about">About</a>
+        </nav>
+        <div class="actions">
+          <a class="btn black" href="#contact"
+            ><i data-icon="mail"></i>Let’s talk</a
+          ><button
+            id="menu"
+            aria-expanded="false"
+            aria-controls="nav"
+            aria-label="Menu"
+          >
+            <i data-icon="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap hero">
+        <div class="intro">
+          <div class="status">Open to work</div>
+          <h1>Shambhu<br />Barangule<span>.</span></h1>
+          <div class="role">
+            Backend Engineer <em>&amp;</em>
+            <strong
+              >Cloud Developer<svg
+                viewBox="0 0 210 12"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  fill="#ff5014"
+                  d="M1 8 Q90 -5 208 5 L203 8 Q119 4 18 11 L39 8 L2 11Z"
+                /></svg
+            ></strong>
+          </div>
+          <p>
+            I build APIs, database tools and event-driven systems with Java,
+            Spring Boot and AWS.
+          </p>
+          <div class="buttons">
+            <a class="btn orange" href="#work"
+              ><i data-icon="grid"></i>View projects</a
+            ><a class="btn outline" href="./resume.pdf" target="_blank"
+              ><i data-icon="file"></i>Résumé</a
+            >
+          </div>
+          <div class="meta">
+            <div class="social">
+              <a aria-label="GitHub" href="https://github.com/BaranguleSHAMBHU"
+                ><i data-icon="github"></i></a
+              ><a
+                aria-label="LinkedIn"
+                href="https://www.linkedin.com/in/shambhu7171/"
+                ><i data-icon="in"></i></a
+              ><a
+                aria-label="LeetCode"
+                href="https://leetcode.com/u/Shambhu7171/"
+                ><i data-icon="leet"></i
+              ></a>
+            </div>
+            <div class="location"><i data-icon="pin"></i>Pune, India</div>
+          </div>
+        </div>
+        <img
+          class="portrait"
+          src="./ink.png"
+          alt="An ink illustration of Shambhu Barangule in a hoodie"
+          width="1254"
+          height="1254"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="stack"><div class="wrap tools"></div></div>
+      <section class="wrap" id="work">
+        <div class="heading">
+          <h2>Selected projects<span>.</span></h2>
+          <div class="filters">
+            <button aria-pressed="true">All</button
+            ><button aria-pressed="false">Backend</button
+            ><button aria-pressed="false">Full stack</button
+            ><button aria-pressed="false">AI</button>
+          </div>
+        </div>
+        <div class="cards"></div>
+        <details>
+          <summary>More on GitHub</summary>
+          <a
+            class="row"
+            href="https://github.com/BaranguleSHAMBHU/blockchain-e-voting-system"
+            >Blockchain E-Voting <small>Decentralized voting</small></a
+          >
+          <a
+            class="row"
+            href="https://github.com/BaranguleSHAMBHU/Online-OPD-Appointment-Booking"
+            >Online OPD Appointment <small>Android · Firebase</small></a
+          >
+          <a class="row" href="https://github.com/BaranguleSHAMBHU/Adoptimal"
+            >Adoptimal <small>Pet adoption · PHP · MySQL</small></a
+          >
+        </details>
+      </section>
+      <section class="wrap split" id="experience">
+        <h2>Experience<span>.</span></h2>
+        <div>
+          <article>
+            <small>Apr – Sep 2026</small>
+            <h3>Research Intern</h3>
+            <b>IEEE Computer Society Bangalore Chapter · IAMPro’26</b>
+            <p>
+              I processed EEG signals and tested how well a model trained on one
+              group of patients worked for someone new.
+            </p>
+            <a href="#research" class="line">See the experiment</a>
+          </article>
+          <article>
+            <small>Feb – Jul 2025</small>
+            <h3>Full Stack Developer Intern</h3>
+            <b>Technoscripts Pvt. Ltd. · Pune</b>
+            <p>
+              I worked on Java and TypeScript applications, debugged frontend
+              builds and split code into smaller modules.
+            </p>
+          </article>
+        </div>
+      </section>
+      <div class="dark">
+        <section class="wrap split" id="research">
+          <div>
+            <h2>Research<span>.</span></h2>
+            <p>
+              Can a small sample from a new patient help an EEG model make
+              better predictions?
+            </p>
+          </div>
+          <div>
+            <h3>Learning across patients</h3>
+            <p>
+              I tested the model on 18 patients from the CHB-MIT dataset. Each
+              time, I left one person out of training, then used 10% of their
+              data to personalize the model.
+            </p>
+            <small>Mean ROC-AUC</small>
+            <div class="score">Baseline <b>0.514</b></div>
+            <div class="track"><div style="width: 51.4%"></div></div>
+            <div class="score">With personalization <b>0.620</b></div>
+            <div class="track"><div style="width: 62%"></div></div>
+            <p>
+              The score rose by 0.106. ROC-AUC measures how well the model
+              separates classes. This experiment doesn’t establish clinical
+              readiness.
+            </p>
+            <details>
+              <summary>DBVerse research</summary>
+              <p>
+                My final-year team is studying how developers can isolate
+                changes and recover individual rows in PostgreSQL. We’ve
+                prepared a manuscript and plan to submit it for publication.
+              </p>
+              <button class="line" id="db">Explore DBVerse</button>
+            </details>
+          </div>
+        </section>
+      </div>
+      <section class="wrap split" id="about">
+        <div>
+          <h2>About me<span>.</span></h2>
+          <img
+            class="photo"
+            src="./profile.webp"
+            alt="Shambhu Barangule"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h3>From Pune, graduating in 2027.</h3>
+          <p>
+            I started with a computer engineering diploma at Government
+            Polytechnic Pune. Today I’m finishing my degree at MMIT, where my
+            team is building DBVerse.
+          </p>
+          <p>
+            I like figuring out what happens after someone clicks a button.
+            Where does the order go? What if someone deletes the wrong row?
+            Those questions shaped CloudCart and DBVerse.
+          </p>
+          <p>
+            Away from the keyboard, I play chess and video games and catch films
+            in the theatre.
+          </p>
+          <details>
+            <summary>Education</summary>
+            <p>
+              <b>B.E. Computer Engineering (Honors)</b><br />MMIT, Pune ·
+              9.31/10 CGPA · Expected June 2027
+            </p>
+            <p>
+              <b>Diploma in Computer Engineering</b><br />Government Polytechnic
+              Pune · 89.07% · 2024
+            </p>
+          </details>
+          <details>
+            <summary>Awards &amp; competitions</summary>
+            <ul>
+              <li>CodeZila, VIT Pune · Second place</li>
+              <li>CodeVerse 24-hour hackathon · Best Team Award</li>
+              <li>IEEE YESIST12 Maker Fair · International finalist</li>
+              <li>IEEE Field2Frame · First runner-up</li>
+              <li>IEEEXtreme 19.0 · Global top 1,000</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Leadership &amp; community</summary>
+            <p>
+              I coordinated the cloud domain for IEEE Computer Society, joined
+              the IEEE AI Conclave as a panelist and taught juniors about the
+              software development life cycle.
+            </p>
+            <p>
+              I also helped organize TechnoSci 2026 and served on the ASCODE
+              core committee at Government Polytechnic Pune.
+            </p>
+          </details>
+          <details>
+            <summary>Courses &amp; virtual internships</summary>
+            <ul id="courses"></ul>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Let’s talk.</h2>
+        <p>
+          I’m open to internships, full-time roles and research collaborations
+          in India and abroad.
+        </p>
+        <div class="buttons">
+          <a class="email" href="mailto:shambhubar9356@gmail.com"
+            >shambhubar9356@gmail.com</a
+          ><button id="copy" aria-label="Copy email">
+            <i data-icon="copy"></i></button
+          ><b role="status"></b>
+        </div>
+        <div class="bar">
+          <div class="social"></div>
+          <a href="#home">Back to top</a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button id="close" aria-label="Close">×</button>
+      <div id="study"></div>
+    </dialog>
+  </body>
+</html>
