@@ -117,7 +117,7 @@ h1{font-size:min(16.8vw,96px);margin:.27em 0 .32em -.04em}
 .tools{grid-template-columns:1fr 1fr;padding:24px 0;gap:22px 10px}
 section{padding:62px 0}.cards,.split{grid-template-columns:1fr;gap:28px}.heading{margin-bottom:24px}
 .filters button{padding:8px 11px;font-size:14px}
-.photo{display:none}#about .split{gap:0}
+.photo{display:block;width:min(150px,100%);height:auto;margin-top:20px}
 dialog{padding:38px 20px 24px}dialog p{font-size:16px}
 }
 @media(max-width:360px){.buttons .btn{padding:0 10px}.filters button{padding:8px}.social{gap:14px}}

@@ -677,10 +677,10 @@ dialog h2 {
     font-size: 14px;
   }
   .photo {
-    display: none;
-  }
-  #about .split {
-    gap: 0;
+    display: block;
+    width: min(150px, 100%);
+    height: auto;
+    margin-top: 20px;
   }
   dialog {
     padding: 38px 20px 24px;
